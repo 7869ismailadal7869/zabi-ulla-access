@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARK ENT | ZABI ULLA ACCESS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Cinzel:wght@900&display=swap');
+
+        body { margin: 0; background: #000; overflow: hidden; font-family: 'Orbitron', sans-serif; }
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; opacity: 0.5; }
+        
+        #ui-wrapper { position: relative; z-index: 10; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+        /* Arc Reactor Animation */
+        .reactor-ring {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 450px; height: 450px; border-radius: 50%;
+            border: 2px dashed rgba(0, 210, 255, 0.4); z-index: 2; animation: spin 10s linear infinite;
+        }
+        .core {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100px; height: 100px; background: #fff; border-radius: 50%;
+            box-shadow: 0 0 40px #00D2FF, 0 0 80px #00D2FF; z-index: 3;
+        }
+
+        /* Voice Interface */
+        #voice-screen { transition: 1s; color: #00D2FF; }
+        .mic-btn { 
+            width: 120px; height: 120px; border: 4px solid #00D2FF; border-radius: 50%; 
+            display: flex; justify-content: center; align-items: center; font-size: 3rem; 
+            margin-bottom: 25px; box-shadow: 0 0 30px #00D2FF; cursor: pointer; 
+            background: rgba(0,0,0,0.85); animation: pulse 2s infinite;
+        }
+        
+        .phrase-label { font-size: 0.8rem; color: #fff; letter-spacing: 5px; opacity: 0.6; }
+        .main-command { font-size: 2rem; color: #00D2FF; font-weight: bold; margin-top: 15px; text-shadow: 0 0 15px #00D2FF; }
+
+        /* Titan Lightning & Snap Effect */
+        #lightning { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; opacity: 0; z-index: 100; pointer-events: none; }
+        .snap-transition { animation: snapEffect 2.5s forwards; }
+
+        /* Reveal & Profile Pics */
+        #final-reveal { display: none; opacity: 0; transition: 3s; color: #fff; z-index: 110; }
+        .pic-row { display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }
+        .character-pic { width: 90px; height: 90px; border: 2px solid #00D2FF; box-shadow: 0 0 20px #00D2FF; object-fit: cover; border-radius: 10px; }
+
+        .gold-msg { font-family: 'Cinzel', serif; font-size: 3.5rem; color: #D4AF37; text-shadow: 0 0 30px #D4AF37; margin: 10px 0; }
+        .wish-sub { font-size: 2rem; letter-spacing: 6px; color: #fff; }
+
+        @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes snapEffect { 0% { opacity: 1; } 100% { opacity: 0; filter: blur(50px); transform: scale(2.5) translateY(-200px); } }
+    </style>
+</head>
+<body>
+
+    <div class="reactor-ring"><div class="core"></div></div>
+    <canvas id="moneyRain"></canvas>
+    <div id="lightning"></div>
+
+    <div id="ui-wrapper">
+        <div id="voice-screen">
+            <div class="mic-btn" onclick="initiateSystem()">🎙️</div>
+            <p class="phrase-label">IDENTIFY TRILLIONAIRE ASSET:</p>
+            <p class="main-command">"I AM ZABI ULLA"</p>
+            <p id="status" style="font-size: 0.7rem; color: #3d5a3d; margin-top: 20px;">BIOMETRIC SENSORS ONLINE</p>
+        </div>
+
+        <div id="final-reveal">
+            <div class="pic-row">
+                <img src="ironman.jpg" class="character-pic" onerror="this.src='https://via.placeholder.com/90/00D2FF/ffffff?text=IRON+MAN'">
+                <img src="eren.jpg" class="character-pic" onerror="this.src='https://via.placeholder.com/90/3d5a3d/ffffff?text=TITAN'">
+                <img src="doom.jpg" class="character-pic" onerror="this.src='https://via.placeholder.com/90/555555/ffffff?text=DOOM'">
+            </div>
+            <h2 class="gold-msg">ALLHAMDULILAH</h2>
+            <div class="wish-sub">HAPPY BIRTHDAY<br>BILLIONAIRE<br><span style="color:#00D2FF">ZABI ULLA</span></div>
+            <div style="font-size: 4rem; margin-top: 25px;">💰</div>
+        </div>
+    </div>
+
+    <audio id="audioTrack" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        // Money Falling (Doom Green/Titan Grey)
+        const canvas = document.getElementById('moneyRain');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const moneyArr = [];
+        const chars = ["$", "₿", "💰", "💵"];
+
+        for(let i=0; i<60; i++) {
+            moneyArr.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, s: Math.random()*4+2, v: chars[Math.floor(Math.random()*chars.length)] });
+        }
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            moneyArr.forEach(m => {
+                ctx.fillStyle = Math.random() > 0.5 ? "#3d5a3d" : "#333";
+                ctx.font = "22px Orbitron";
+                ctx.fillText(m.v, m.x, m.y);
+                m.y += m.s;
+                if(m.y > canvas.height) m.y = -30;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        function initiateSystem() {
+            const recognition = new (window.webkitSpeechRecognition || window.SpeechRecognition)();
+            recognition.lang = 'en-US';
+            document.getElementById('status').innerText = "SYSTEM LISTENING...";
+
+            recognition.onresult = (e) => {
+                const speech = e.results[0][0].transcript.toLowerCase();
+                if (speech.includes("zabi") || speech.includes("ulla") || speech.includes("i am")) {
+                    titanFlash();
+                } else {
+                    document.getElementById('status').innerText = "VOICE MISMATCH. RETRY.";
+                }
+            };
+            recognition.start();
+        }
+
+        function titanFlash() {
+            const music = document.getElementById('audioTrack');
+            const light = document.getElementById('lightning');
+            music.play();
+            light.style.opacity = '1';
+            
+            setTimeout(() => {
+                light.style.opacity = '0';
+                document.getElementById('voice-screen').classList.add('snap-transition');
+                setTimeout(() => {
+                    document.getElementById('voice-screen').style.display = 'none';
+                    const reveal = document.getElementById('final-reveal');
+                    reveal.style.display = 'block';
+                    setTimeout(() => { reveal.style.opacity = '1'; }, 100);
+                }, 2000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
